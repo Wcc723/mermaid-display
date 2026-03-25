@@ -72,8 +72,8 @@ function onTouchEnd() {
       <slot name="left" />
     </div>
     <div
-      class="w-1 shrink-0 cursor-col-resize bg-gray-300 transition-colors hover:bg-blue-400"
-      :class="{ 'bg-blue-500': isDragging }"
+      class="w-1 shrink-0 cursor-col-resize bg-slate-200 transition-colors hover:bg-indigo-400"
+      :class="{ 'bg-indigo-500': isDragging }"
       @mousedown="onMouseDown"
       @touchstart="onTouchStart"
     />

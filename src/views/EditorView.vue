@@ -1,17 +1,19 @@
 <script setup lang="ts">
-import { watch } from 'vue'
+import { ref, watch } from 'vue'
 import { useDiagramStore } from '@/stores/useDiagramStore'
 import { useMermaidRenderer } from '@/composables/useMermaidRenderer'
-import { useExport } from '@/composables/useExport'
 import EditorToolbar from '@/components/EditorToolbar.vue'
 import SplitPane from '@/components/SplitPane.vue'
 import MermaidEditor from '@/components/MermaidEditor.vue'
 import MermaidPreview from '@/components/MermaidPreview.vue'
 import ErrorDisplay from '@/components/ErrorDisplay.vue'
+import ExportModal from '@/components/ExportModal.vue'
 
 const store = useDiagramStore()
 const { render } = useMermaidRenderer()
-const { downloadSvg, downloadPng } = useExport()
+
+const exportModalVisible = ref(false)
+const exportModalType = ref<'svg' | 'png'>('svg')
 
 let debounceTimer: ReturnType<typeof setTimeout> | undefined
 
@@ -46,16 +48,18 @@ function onSelectTemplate(key: string) {
 }
 
 function onExportSvg() {
-  downloadSvg(store.renderedSvg)
+  exportModalType.value = 'svg'
+  exportModalVisible.value = true
 }
 
-async function onExportPng() {
-  await downloadPng(store.renderedSvg)
+function onExportPng() {
+  exportModalType.value = 'png'
+  exportModalVisible.value = true
 }
 </script>
 
 <template>
-  <div class="flex h-screen flex-col">
+  <div class="flex h-screen flex-col bg-slate-100">
     <EditorToolbar
       :selected-template="store.selectedTemplate"
       :can-export="store.canExport"
@@ -74,6 +78,13 @@ async function onExportPng() {
     </SplitPane>
 
     <ErrorDisplay :message="store.error" @dismiss="store.clearError()" />
+
+    <ExportModal
+      :visible="exportModalVisible"
+      :type="exportModalType"
+      :svg-string="store.renderedSvg"
+      @close="exportModalVisible = false"
+    />
   </div>
 </template>
 
