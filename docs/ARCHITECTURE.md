@@ -3,7 +3,7 @@
 ## 目錄結構
 
 ```
-mermaid-display/
+mermaid-flow/
 ├── index.html                  # Vite 入口 HTML，掛載 #app
 ├── package.json                # 專案設定、scripts、dependencies
 ├── vite.config.ts              # Vite 設定（vue plugin、devtools、@ 別名）
@@ -19,9 +19,22 @@ mermaid-display/
 │   ├── main.ts                 # 應用程式進入點：建立 Vue app、註冊 Pinia 和 Router
 │   ├── App.vue                 # 根組件
 │   ├── router/
-│   │   └── index.ts            # Vue Router 設定（HTML5 History 模式，routes 待定義）
+│   │   └── index.ts            # Vue Router 設定（HTML5 History 模式）
 │   ├── stores/
-│   │   └── counter.ts          # Pinia store 範例（composition API 風格）
+│   │   └── diagram.ts          # Pinia store：編輯器內容、匯出狀態管理
+│   ├── components/             # 可重用 UI 組件
+│   │   ├── MermaidEditor.vue   # CodeMirror 6 程式碼編輯器組件
+│   │   ├── MermaidPreview.vue  # 圖表即時預覽組件（縮放拖曳）
+│   │   ├── ExportModal.vue     # SVG/PNG 匯出 Modal 組件
+│   │   └── SplitPane.vue       # 可拖曳分割面板組件
+│   ├── composables/            # 組合式函式（業務邏輯封裝）
+│   │   ├── useMermaidRender.ts # Mermaid 渲染邏輯（debounce）
+│   │   ├── useExport.ts        # SVG/PNG 匯出邏輯
+│   │   └── usePanZoom.ts       # 縮放拖曳邏輯
+│   ├── views/                  # 頁面級組件
+│   │   └── EditorView.vue      # 主編輯頁面（整合編輯器 + 預覽）
+│   ├── data/                   # 靜態資料
+│   │   └── examples.ts         # 六種 Mermaid 範例模板定義
 │   └── __tests__/
 │       └── App.spec.ts         # App 組件單元測試
 ├── docs/                       # 專案文件
@@ -44,11 +57,27 @@ mermaid-display/
 ## 資料流
 
 ```
-使用者操作 → Vue 組件（template + script setup）
+使用者輸入（編輯器）
     ↓
-Pinia Store（reactive 狀態管理）
+useDiagramStore（Pinia：儲存圖表原始碼）
     ↓
-Vue 響應式系統自動更新 DOM
+useMermaidRender（composable：300ms debounce）
+    ↓
+Mermaid.render()（SVG 產生）
+    ↓
+MermaidPreview（組件：顯示 SVG + 縮放拖曳）
+```
+
+### 匯出資料流
+
+```
+使用者點擊匯出
+    ↓
+useExport（composable：取得目前 SVG）
+    ↓
+ExportModal（Modal 預覽 SVG/PNG）
+    ↓
+複製至剪貼簿 或 下載檔案
 ```
 
 ### 狀態管理模式
@@ -80,6 +109,7 @@ dist/ （靜態檔案，可部署至任何靜態伺服器）
 - **Vue 插件**：`@vitejs/plugin-vue` 處理 `.vue` SFC 編譯
 - **DevTools**：`vite-plugin-vue-devtools` 提供開發時偵錯面板
 - **路徑別名**：`@` → `./src`，簡化 import 路徑
+- **Tailwind CSS**：透過 `@tailwindcss/vite` 插件整合 Tailwind CSS 4
 
 ### TypeScript 設定重點
 

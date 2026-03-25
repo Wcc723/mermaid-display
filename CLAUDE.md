@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 ## 專案概述
-mermaid-display — 基於 Vue 3 + Vite + TypeScript 的 Mermaid 圖表顯示與渲染工具
+MermaidFlow — 基於 Vue 3 + Vite + TypeScript 的 Mermaid 圖表即時編輯與預覽工具（package name: mermaid-flow）
 
 ## 常用指令
 - `pnpm dev` — 啟動開發伺服器

@@ -1,6 +1,6 @@
-# mermaid-display
+# MermaidFlow
 
-Mermaid 圖表顯示與渲染工具 — 基於 Vue 3 + Vite + TypeScript 建構的前端 SPA 應用程式。
+Mermaid 圖表即時編輯與預覽工具 — 基於 Vue 3 + Vite + TypeScript 建構的前端 SPA 應用程式。
 
 ## 技術棧
 
@@ -11,6 +11,9 @@ Mermaid 圖表顯示與渲染工具 — 基於 Vue 3 + Vite + TypeScript 建構�
 | 語言 | TypeScript | ~5.9.3 |
 | 狀態管理 | Pinia | ^3.0.4 |
 | 路由 | Vue Router | ^5.0.3 |
+| 圖表渲染 | Mermaid | ^11.x |
+| 程式碼編輯器 | CodeMirror | ^6.x |
+| 樣式框架 | Tailwind CSS | ^4.x |
 | 測試框架 | Vitest | ^4.0.18 |
 | 測試工具 | @vue/test-utils | ^2.4.6 |
 | 測試環境 | jsdom | ^28.1.0 |
