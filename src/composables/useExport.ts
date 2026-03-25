@@ -39,22 +39,20 @@ export function useExport() {
     ctx.scale(scale, scale)
 
     const img = new Image()
-    const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' })
-    const url = URL.createObjectURL(svgBlob)
+    const base64 = btoa(unescape(encodeURIComponent(svgString)))
+    const dataUri = `data:image/svg+xml;base64,${base64}`
 
     return new Promise<string>((resolve, reject) => {
       img.onload = () => {
         ctx.fillStyle = '#ffffff'
         ctx.fillRect(0, 0, width, height)
         ctx.drawImage(img, 0, 0, width, height)
-        URL.revokeObjectURL(url)
         resolve(canvas.toDataURL('image/png'))
       }
       img.onerror = () => {
-        URL.revokeObjectURL(url)
         reject(new Error('Failed to load SVG'))
       }
-      img.src = url
+      img.src = dataUri
     })
   }
 

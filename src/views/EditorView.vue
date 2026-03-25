@@ -59,7 +59,7 @@ function onExportPng() {
 </script>
 
 <template>
-  <div class="flex h-screen flex-col bg-slate-100">
+  <div class="flex h-dvh flex-col overflow-hidden bg-slate-100">
     <EditorToolbar
       :selected-template="store.selectedTemplate"
       :can-export="store.canExport"
@@ -68,7 +68,7 @@ function onExportPng() {
       @export-png="onExportPng"
     />
 
-    <SplitPane class="flex-1">
+    <SplitPane class="min-h-0 flex-1">
       <template #left>
         <MermaidEditor :model-value="store.code" @update:model-value="onUpdateCode" />
       </template>
